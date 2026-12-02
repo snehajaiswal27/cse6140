@@ -41,11 +41,9 @@ def two_opt(tour, distances, deadline):
     while improved:
         improved = False
         for i in range(1, n - 1):
+            if time.perf_counter() >= deadline:
+                return best_tour, best_cost
             for j in range(i + 1, n):
-                # if cutoff time reached
-                if time.perf_counter() >= deadline:
-                    return best_tour, best_cost
-                
                 # find 4 cities involved
                 a = best_tour[i - 1]
                 b = best_tour[i]
@@ -59,7 +57,7 @@ def two_opt(tour, distances, deadline):
 
                 # apply 2-opt move if it decreases tot cost
                 if cost_diff < 0:
-                    best_tour = two_opt_swap(best_tour, i, j)
+                    best_tour[i:j+1] = best_tour[i:j+1][::-1]
                     best_cost = best_cost + cost_diff
                     improved = True
     return best_tour, best_cost
@@ -70,16 +68,23 @@ def local_search(distances, cutoff, seed):
     start_time = time.perf_counter()
     deadline = start_time + cutoff
 
-    best_tour = None
-    best_cost = float("inf")
+    init = generate_initial_tour(distances, rng)
+    best_tour, best_cost = two_opt(init, distances, deadline)
+    restarts = 1
+    restarts_without_improvement = 0
     # continue improving tours until no more time left
-    while time.perf_counter() < deadline:
+    while (time.perf_counter() < deadline and restarts < 200
+           and restarts_without_improvement < 50):
         init = generate_initial_tour(distances, rng)
 
         # improve tour with 2-opt
         new_tour, new_cost = two_opt(init, distances, deadline)
+        restarts += 1
         # update best solution if applicable
         if new_cost < best_cost:
             best_tour = new_tour.copy()
             best_cost = new_cost
+            restarts_without_improvement = 0
+        else:
+            restarts_without_improvement += 1
     return best_tour, best_cost
