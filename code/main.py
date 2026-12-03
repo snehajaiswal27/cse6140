@@ -3,6 +3,7 @@
 import argparse
 import os
 import sys
+import time
 
 from parser import parse_data
 from distance_matrix import distance_matrix
@@ -31,13 +32,13 @@ def normalize_method(method):
 def output_filename(instance_name, method, cutoff=None, seed=None):
     parts = [instance_name, method]
     if method == "BF" and cutoff is not None:
-        parts.append(str(cutoff))
+        parts.append(format(cutoff, "g"))
     elif method == "LS":
         if cutoff is not None:
-            parts.append(str(cutoff))
+            parts.append(format(cutoff, "g"))
         if seed is not None:
             parts.append(str(seed))
-    return " ".join(parts) + ".sol"
+    return "_".join(parts) + ".sol"
 
 
 def parse_args(argv):
@@ -61,30 +62,34 @@ def main(argv=None):
     except (OSError, ValueError) as error:
         argument_parser.error(str(error))
 
+    instance_name = os.path.splitext(os.path.basename(args.instance))[0].lower()
+    seed = None
+    if method in ("BF", "LS") and (args.cutoff is None or not args.cutoff > 0):
+        argument_parser.error(f"{method} requires a cutoff time greater than 0")
+
+    start_time = time.perf_counter()
     if method == "BF":
-        cutoff = args.cutoff
-        if cutoff is None:
-            argument_parser.error("BF requires a cutoff time")
-        tour_indices, cost, full_tour = brute_force(distances, cutoff)
-        _ = full_tour
+        tour_indices, cost, full_tour = brute_force(distances, args.cutoff)
     elif method == "Approx":
         tour_indices, cost = approximation(distances)
     else:
-        if args.cutoff is None:
-            argument_parser.error("LS requires a cutoff time")
         seed = args.seed if args.seed is not None else 0
         tour_indices, cost = local_search(distances, args.cutoff, seed)
+    elapsed = time.perf_counter() - start_time
 
     tour_ids = [ids[index] for index in tour_indices]
     if not tour_ids:
         return 1
 
-    instance_name = os.path.splitext(os.path.basename(args.instance))[0].lower()
-    seed = args.seed if method == "LS" and args.seed is not None else None
     filename = output_filename(instance_name, method, args.cutoff, seed)
     with open(filename, "w", encoding="utf-8") as output:
         output.write(f"{float(cost)}\n")
         output.write(",".join(str(vertex_id) for vertex_id in tour_ids) + "\n")
+
+    if method == "BF":
+        print(f"{instance_name} {method} {elapsed:.6f} {cost} full_tour={full_tour}")
+    else:
+        print(f"{instance_name} {method} {elapsed:.6f} {cost}")
 
     return 0
 

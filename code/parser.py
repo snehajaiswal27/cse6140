@@ -1,3 +1,5 @@
+# Reads vertex IDs and coordinates from a TSPLIB-style dataset file.
+
 def parse_data(filename):
     ids, coordinates = [], []
 
@@ -9,6 +11,9 @@ def parse_data(filename):
         if l.strip() == "NODE_COORD_SECTION":
             j = i + 1
             break
+
+    if j == 0:
+        raise ValueError("NODE_COORD_SECTION not found")
 
     for l in lines[j:]:
         if l.strip() == "EOF":

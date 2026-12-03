@@ -1,3 +1,5 @@
+# Builds a symmetric matrix of rounded Euclidean distances between points.
+
 import math
 
 def distance_matrix(coordinates): 
