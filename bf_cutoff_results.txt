@@ -1,0 +1,6 @@
+atlanta BF 5.000034 3481532 full_tour=True search_completed=False
+atlanta BF 15.000017 3265048 full_tour=True search_completed=False
+atlanta BF 30.000029 3119739 full_tour=True search_completed=False
+roanoke BF 5.000105 6849948 full_tour=True search_completed=False
+roanoke BF 15.000097 6849948 full_tour=True search_completed=False
+roanoke BF 30.000119 6847051 full_tour=True search_completed=False

@@ -1,0 +1,13 @@
+atlanta BF 60.000021 3119739 full_tour=True search_completed=False
+berlin BF 60.000033 19149 full_tour=True search_completed=False
+boston BF 60.000046 2203741 full_tour=True search_completed=False
+champaign BF 60.000039 209943 full_tour=True search_completed=False
+cincinnati BF 0.273633 277952 full_tour=True search_completed=True
+denver BF 60.000074 540235 full_tour=True search_completed=False
+nyc BF 60.000042 7144432 full_tour=True search_completed=False
+philadelphia BF 60.000031 3604368 full_tour=True search_completed=False
+roanoke BF 60.000115 6767159 full_tour=True search_completed=False
+sanfrancisco BF 60.000059 5575076 full_tour=True search_completed=False
+toronto BF 60.000102 8895801 full_tour=True search_completed=False
+ukansasstate BF 0.036213 62962 full_tour=True search_completed=True
+umissouri BF 60.000066 657543 full_tour=True search_completed=False
