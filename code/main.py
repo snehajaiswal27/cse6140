@@ -69,7 +69,7 @@ def main(argv=None):
 
     start_time = time.perf_counter()
     if method == "BF":
-        tour_indices, cost, full_tour = brute_force(distances, args.cutoff)
+        tour_indices, cost, search_completed = brute_force(distances, args.cutoff)
     elif method == "Approx":
         tour_indices, cost = approximation(distances)
     else:
@@ -87,7 +87,8 @@ def main(argv=None):
         output.write(",".join(str(vertex_id) for vertex_id in tour_ids) + "\n")
 
     if method == "BF":
-        print(f"{instance_name} {method} {elapsed:.6f} {cost} full_tour={full_tour}")
+        full_tour = (len(tour_indices) == len(ids) and set(tour_indices) == set(range(len(ids))))
+        print(f"{instance_name} {method} {elapsed:.6f} {cost} full_tour={full_tour} search_completed={search_completed}")
     else:
         print(f"{instance_name} {method} {elapsed:.6f} {cost}")
 
