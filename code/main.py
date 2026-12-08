@@ -69,7 +69,7 @@ def main(argv=None):
 
     start_time = time.perf_counter()
     if method == "BF":
-        tour_indices, cost, search_completed = brute_force(distances, args.cutoff)
+        cost, tour_indices, search_completed = brute_force(distances, args.cutoff)
     elif method == "Approx":
         tour_indices, cost = approximation(distances)
     else:

@@ -1,11 +1,11 @@
-import time 
-
 """
 This is brute-force TSP with DFS byusing branch and bound pruning.
 This explores tours that are possible by starting at vertex 0 and 
 returning the cheapest one tour that is complete and that is found 
 before the cutoff time. If the search ends then it is optimal
 """
+
+import time 
 
 def brute_force(matrix, cutoff):
 
